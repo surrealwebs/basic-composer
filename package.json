@@ -6,10 +6,11 @@
 	"license": "GPL-3.0-or-later",
 	"keywords": [
 		"WordPress",
-		"Plugins"
+		"Plugins",
+		"Template"
 	],
 	"engines": {
-		"node": ">=18.17.0"
+		"node": ">=24.18.0"
 	},
 	"homepage": "https://github.com/surrealwebs/basic-composer#readme",
 	"repository": {
@@ -20,50 +21,58 @@
 		"url": "https://github.com/surrealwebs/basic-composer#readme/issues"
 	},
 	"browserslist": [
-		"last 2 Chrome versions",
-		"last 2 Firefox versions",
-		"last 2 Safari versions",
-		"last 2 Edge versions",
-		"last 2 iOS versions",
-		"last 1 Android version",
-		"last 1 ChromeAndroid version",
-		"> 2%"
+		"defaults"
 	],
 	"overrides": {
-		"react": "^18.3.1",
-		"react-dom": "^18.3.1"
+		"serialize-javascript": "^7.0.7",
+		"markdownlint-cli": {
+			"minimatch": "^10.2.5"
+		},
+		"sockjs": {
+			"uuid": "^14.0.1"
+		}
 	},
-	"allowScripts": {
-		"@parcel/watcher": true,
-		"core-js": true,
-		"core-js-pure": true,
-		"fs-ext-extra-prebuilt": true,
-		"fsevents": true,
-		"unrs-resolver": true
-	},
+	"prettier": "@wordpress/prettier-config",
 	"devDependencies": {
-		"@commitlint/cli": "^21.2.2",
-		"@commitlint/config-conventional": "^21.2.2",
-		"@wordpress/api-fetch": "^7.55.0",
-		"@wordpress/block-editor": "^17.1.0",
-		"@wordpress/blocks": "^16.0.0",
-		"@wordpress/components": "^40.1.0",
-		"@wordpress/compose": "^8.8.0",
-		"@wordpress/data": "^10.55.0",
-		"@wordpress/e2e-test-utils": "^11.34.0",
-		"@wordpress/element": "^8.7.0",
-		"@wordpress/env": "^11.15.0",
-		"@wordpress/hooks": "^4.55.0",
-		"@wordpress/i18n": "^6.28.0",
-		"@wordpress/scripts": "^35.0.0",
-		"@wordpress/stylelint-config": "^25.0.0",
+		"@commitlint/cli": "^21.2.4",
+		"@commitlint/config-conventional": "^21.2.4",
+		"@playwright/test": "^1.61.1",
+		"@testing-library/jest-dom": "^6.9.1",
+		"@wordpress/e2e-test-utils-playwright": "^3.4.0",
+		"@wordpress/prettier-config": "^5.3.0",
+		"@wordpress/scripts": "^32.6.0",
+		"husky": "9.1.7",
+		"lint-staged": "16.2.7",
+		"terminal-link": "^5.0.0",
+		"webpack-remove-empty-scripts": "^1.1.1",
+		"npm-run-all2": "8.0.4"
+	},
+	"husky": {
+		"hooks": {
+			"commit-msg": "commit-msg"
+		}
+	},
+	"dependencies": {
+		"@wordpress/api-fetch": "^7.50.0",
+		"@wordpress/block-editor": "^15.23.0",
+		"@wordpress/block-library": "^9.48.1",
+		"@wordpress/blocks": "^15.23.0",
+		"@wordpress/components": "^35.0.1",
+		"@wordpress/core-data": "^7.50.0",
+		"@wordpress/data": "^10.50.0",
+		"@wordpress/date": "^5.50.0",
+		"@wordpress/edit-post": "^8.50.0",
+		"@wordpress/element": "^8.2.0",
+		"@wordpress/hooks": "^4.50.0",
+		"@wordpress/i18n": "^6.23.0",
+		"@wordpress/icons": "^14.0.1",
+		"@wordpress/interactivity": "^6.50.0",
+		"@wordpress/plugins": "^7.50.0",
 		"classnames": "^2.5.1",
-		"del": "^8.0.1",
-		"dir-archiver": "^4.0.0",
-		"husky": "^9.1.7",
-		"lodash": "^4.18.1",
-		"npm-run-all": "^4.1.5",
-		"react-select": "^5.10.2"
+		"moment": "^2.31.0",
+		"react-copy-to-clipboard": "^5.1.1",
+		"react-select": "^5.10.2",
+		"use-debounce": "^10.1.1"
 	},
 	"scripts": {
 		"dev": "npm-run-all --parallel dev:*",
@@ -83,16 +92,11 @@
 		"bundle": "dir-archiver --src . --dest ./surrealwebs-basic-composer.zip --exclude surrealwebs-basic-composer.zip .DS_Store .stylelintrc.json .eslintrc .git .gitattributes .github .gitignore README.md composer.json composer.lock node_modules vendor package-lock.json package.json tools tests phpcs.xml.dist sass style.css.map",
 		"release": "npm install --ignore-scripts && npm run build"
 	},
-	"husky": {
-		"hooks": {
-			"pre-commit": "npm run lint",
-			"pre-push": "npm run lint"
-		}
-	},
-	"dependencies": {
-		"@wordpress/date": "^5.55.0",
-		"@wordpress/icons": "^16.0.0",
-		"date-fns": "^4.4.0",
-		"use-debounce": "^10.1.1"
+	"allowScripts": {
+		"@parcel/watcher@2.6.0": true,
+		"core-js@3.51.0": true,
+		"core-js-pure@3.51.0": true,
+		"fs-ext-extra-prebuilt@2.2.17": true,
+		"fsevents@2.3.3": true
 	}
 }

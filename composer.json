@@ -30,33 +30,47 @@
 	},
 	"require": {
 		"php": ">=8.4.1",
-		"composer/installers": "2.3.0",
 		"psr/container": "2.0",
 		"wp-cli/wp-cli-bundle": "2.12"
 	},
 	"require-dev": {
 		"automattic/vipwpcs": "3.1.0",
+		"composer/installers": "2.3.0",
 		"dealerdirect/phpcodesniffer-composer-installer": "1.2.1",
+		"friendsofphp/php-cs-fixer": "3.95.13",
+		"php-parallel-lint/php-parallel-lint": "1.4.0",
+		"php-parallel-lint/php-console-highlighter": "1.0.0",
+		"php-stubs/acf-pro-stubs": "6.8.2",
+		"php-stubs/wp-cli-stubs": "2.12.0",
 		"phpcompatibility/php-compatibility": "9.3.5",
 		"phpcompatibility/phpcompatibility-wp": "2.1.8",
 		"phpunit/phpunit": "12.5.35",
-		"roots/wordpress": "7.1",
-		"szepeviktor/phpstan-wordpress": "2.0.4",
-		"wp-cli/php-cli-tools": "~0.12.4",
+		"roots/wordpress": "7.2",
+		"szepeviktor/phpstan-wordpress": "2.0.3",
+		"wp-coding-standards/wpcs": "3.4.1",
 		"yoast/phpunit-polyfills": "4.0.0"
 	},
 	"scripts": {
 		"lint": [
-			"@lint:plugin",
+			"@lint:parallel",
+			"@lint:cs",
 			"@lint:phpstan"
 		],
-		"lint:plugin": "phpcs --standard=phpcs.xml.dist",
-		"lint:phpstan": "phpstan analyse -vvv --memory-limit=1G",
-		"lint-fix": "phpcbf --standard=phpcs.xml.dist",
+		"lint:cs": "phpcs -d memory_limit=2G --standard=phpcs.xml.dist",
+		"lint:parallel": "parallel-lint . -e php --colors --exclude .git --exclude phpstan --exclude tests --exclude assets  --exclude languages --exclude node_modules --exclude vendor",
+		"lint:phpstan": "phpstan analyse -vvv --memory-limit=2G",
+		"fix": [
+			"@fix:cbf",
+			"@fix:csfixer"
+		],
+		"fix:cbf": "phpcbf --standard=phpcs.xml.dist",
+		"fix:csfixer": "php-cs-fixer --rules=./.php-cs-fixer.dist.php",
 		"test": "vendor/bin/phpunit --configuration=phpunit.xml",
+		"verify": "composer validate --no-check-all --no-check-publish --strict",
 		"release": [
 			"composer install --no-dev --prefer-dist --optimize-autoloader"
-		]
+		],
+		"phpstan:update-baseline": "phpstan analyse --memory-limit 2G -vvv --generate-baseline phpstan/phpstan-baseline.neon"
 	},
 	"extra": {
 		"wordpress-install-dir": "tests/wordpress"
