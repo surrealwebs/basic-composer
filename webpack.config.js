@@ -8,9 +8,8 @@ module.exports = {
 	...defaultConfig,
 	mode: 'production',
 	entry: {
-		settings: path.resolve(__dirname, './src/settings/index.js'),
-		'main-styles': path.resolve(__dirname, './src/scss/main.scss'),
-		frontend: path.resolve(__dirname, './assets/frontend.js'),
+		'main': path.resolve(__dirname, './assets/css/main.scss'),
+		frontend: path.resolve(__dirname, './assets/main.js'),
 		editor: path.resolve(__dirname, './assets/editor.js'),
 	},
 	output: {

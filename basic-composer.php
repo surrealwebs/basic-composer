@@ -33,19 +33,17 @@ $autoload->add( __NAMESPACE__, sprintf( '%s/src/app', __DIR__ ) );
  * @return Plugin
  */
 function get_plugin_instance(): Plugin {
-	static $basic_composer_plugin;
+	if ( empty( $GLOBALS['swb_basic_composer'] ) ) {
+		setup_plugin_instance();
+	}
 
-	setup_plugin_instance();
-
-	return $basic_composer_plugin;
+	return $GLOBALS['swb_basic_composer'];
 }
 
 function setup_plugin_instance(): void {
-	static $basic_composer_plugin;
-
-	if ( is_null( $basic_composer_plugin ) ) {
-		$basic_composer_plugin = new Plugin( __FILE__ );
-		$basic_composer_plugin->init();
+	if ( empty( $GLOBALS['swb_basic_composer'] ) ) {
+		$GLOBALS['swb_basic_composer'] = new Plugin( __FILE__ );
+		$GLOBALS['swb_basic_composer']->init();
 	}
 }
 
